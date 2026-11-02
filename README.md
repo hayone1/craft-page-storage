@@ -4,11 +4,11 @@ A web page's own file storage, as a place the Craft apps can open from and save 
 
 The Craft apps share one storage contract, `craft-cloud`, and one set of Open, Save and Places pages for it (`craft_ui::cloud`). A storage place is something the user picks: git, WebDAV, a server folder, CollabCraft, and so on. Each one is a backend in its own crate or repo, and the apps don't grow a client for each one ([tangency-labs/solidcraft#7420](https://github.com/tangency-labs/solidcraft/issues/7420)).
 
-This crate is that backend for **the page that serves the app**. A page that shows a Craft app's web build, such as a cloud drive, a team portal, or a page that embeds the app with `@craft/app`, puts its storage on `window.craftStorage`. The app's own Open and Save pages then list, open and save files there. The page never hands the app a password or a token: the app only calls the page's functions.
+This crate is that backend for **the page that serves the app**. A page that shows a Craft app's web build, such as a cloud drive, a team portal, or a page that embeds the app in a frame, puts its storage on `window.craftStorage`. The app's own Open and Save pages then list, open and save files there. The page never hands the app a password or a token: the app only calls the page's functions.
 
 ## In an app
 
-The app already uses `craft_ui::cloud` (the shared Open and Save pages). Its web shell connects this backend once the page offers storage, the same way it connects any other backend. It checks on each frame until then, because a page may hand the storage over after the app has started. `@craft/app` ([storytold/craft-libs#413](https://github.com/storytold/craft-libs/pull/413)) sets `window.craftStorage` on the frame as soon as the frame holds the app's page. That is usually before the app starts, but not always, so the app should keep looking.
+The app already uses `craft_ui::cloud` (the shared Open and Save pages). Its web shell connects this backend once the page offers storage, the same way it connects any other backend. It checks on each frame until then, because a page may hand the storage over after the app has started. A page that embeds the app can only set `window.craftStorage` on the frame once the frame holds the app's page. That is usually before the app starts, but not always, so the app should keep looking.
 
 ```toml
 [target.'cfg(target_arch = "wasm32")'.dependencies]

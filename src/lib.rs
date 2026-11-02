@@ -5,13 +5,13 @@
 //! The Craft apps speak one storage contract, `craft-cloud`, and draw one Open, Save and Places
 //! chrome for it ([`craft_ui::cloud`]). A destination is something the user picks: git, WebDAV,
 //! a server folder, CollabCraft, or, with this crate, the page that serves the app. A page that
-//! shows a Craft app's web build (a cloud drive, a team portal, a page that embeds it with
-//! `@craft/app`) puts its storage on `window.craftStorage`. [`PageStorage`] is the
+//! shows a Craft app's web build (a cloud drive, a team portal, a page that embeds it in a frame)
+//! puts its storage on `window.craftStorage`. [`PageStorage`] is the
 //! [`CloudBackend`](craft_ui::cloud::CloudBackend) that reaches it, so an app connects it like any
 //! other backend and grows no client of its own. The app checks on each frame until the page
-//! offers it, because a page may hand it over after the app has started (`@craft/app` sets it on
-//! the frame as soon as the frame holds the app's page, which is usually but not always before
-//! the app's first code runs):
+//! offers it, because a page may hand it over after the app has started (a page that embeds the
+//! app can only set it on the frame once the frame holds the app's page, which is usually but
+//! not always before the app's first code runs):
 //!
 //! ```ignore
 //! if !app.cloud.available() && craft_page_storage::available() {
