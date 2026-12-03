@@ -2,7 +2,7 @@
 
 A web page's own file storage, as a place the Craft apps can open from and save to.
 
-The Craft apps share one storage contract, `craft-cloud`, and one set of Open, Save and Places pages for it (`craft_ui::cloud`). A storage place is something the user picks: git, WebDAV, a server folder, CollabCraft, and so on. Each one is a backend in its own crate or repo, and the apps don't grow a client for each one ([tangency-labs/solidcraft#7420](https://github.com/tangency-labs/solidcraft/issues/7420)).
+The Craft apps share one storage contract, `craft-cloud`, and one set of Open, Save and Places pages for it (`craft_ui::cloud`). A storage place is something the user picks: git, WebDAV, a server folder, CollabCraft, and so on. Each one is a backend in its own crate or repo, and the apps don't grow a client for each one ([storytold/craft-libs#160](https://github.com/storytold/craft-libs/pull/160)).
 
 This crate is that backend for **the page that serves the app**. A page that shows a Craft app's web build, such as a cloud drive, a team portal, or a page that embeds the app in a frame, puts its storage on `window.craftStorage`. The app's own Open and Save pages then list, open and save files there. The page never hands the app a password or a token: the app only calls the page's functions.
 
@@ -77,7 +77,7 @@ The page can set `window.craftStorage` before or after the app starts. Once the 
 
 ## Status
 
-`craft-cloud` and `craft_ui::cloud` are proposed in [storytold/craft-libs#160](https://github.com/storytold/craft-libs/pull/160). This crate pins that pull request's commit, so an app that uses it needs the same craft-libs revision. Once #160 lands, the pin moves to `storytold/craft-libs`.
+`craft-cloud` and `craft_ui::cloud` landed in storytold/craft-libs with [storytold/craft-libs#160](https://github.com/storytold/craft-libs/pull/160). This crate pins the commit that merged it (`fd7232d`), so an app that uses it needs the same craft-libs revision.
 
 ## Checks
 
